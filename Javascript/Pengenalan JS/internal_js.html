@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Praktikum Javascript</title>
+    </head>
+    <body>
+        <h1 id="sapaan">Pesan awal</h1>
+
+        <script>
+            console.log("Kode Js Internal berhasil dijalankan");
+        </script>
+
+        <!-- Elemen Input dan button -->
+        <label for="inputNilai">Masukkan Nilai:</label>
+        <input type="number" id="inputNilai" placeholder="Contoh: 80">
+        <button onclick="cekKelulusan()">Cek Hasil</button>
+
+        <!-- Kode JS -->
+         <script>
+            function cekKelulusan () {
+                // Membaca Nilai dari input
+                let nilai = document.getElementById("inputNilai").value;
+
+                // Validasi jika input kosong
+                if (nilai === "") {
+                    alert("Harap Masukkan nilai terlebih dahulu");
+                    return;
+                }
+
+                // Mengubah nilai teks menjadi tipe angka
+                nilai = Number(nilai);
+
+                // Mengecek kondisi kelulusan dan menampilkan alert
+                if (nilai >= 75) {
+                    alert("Status: LULUS (Nilai anda: " + nilai +")");
+                } else {
+                    alert("Status: TIDAK LULUS (Nilai anda: " + nilai +")");
+                }
+            }
+         </script>
+
+         <script>
+             // Deklarasi Fungsi
+            function hitungLuas(panjang, lebar) {
+                return panjang * lebar;
+            }
+
+            // Memanggil Fungsi
+            let hasil = hitungLuas(10, 5);
+            console.log("Luas Persegi Panjang: " + hasil); 
+         </script>
+
+         <h1 id="judul">Teks Awal</h1>
+         <button onclick="ubahTampilan()">Ubah Tampilan</button>
+
+         <script>
+            function ubahTampilan() {
+                let el = document.getElementById("judul");
+                el.innerText = "Teks Berhasil Diubah!";
+                el.style.color = "red";
+            }
+         </script>
+         <br>
+         <br>
+         <input type="text" id="inputNama" placeholder="Ketik nama Anda...." onkeyup="tampilkanNama()">
+         <p>Halo, <span id="outputNama">...</span></p>
+
+         <script>
+            function tampilkanNama() {
+                let input = document.getElementById("inputNama").value;
+                document.getElementById("outputNama").innerText = input;
+            }
+         </script>
+
+
+    </body>
+</html>
