@@ -66,6 +66,22 @@ BISMILLAH KULIAH WEB/
 - Membangun aplikasi web menggunakan Laravel.
 - Mengembangkan kemampuan problem solving melalui praktik langsung.
 
+## 🎓 Learning Resources
+
+Materi perkuliahan dan modul pembelajaran dapat diakses melalui platform MOOC UIN Sunan Kalijaga.
+
+<div align="center">
+
+<a href="https://mooc.uin-suka.ac.id/pemrograman-web/">
+  <img src="https://img.shields.io/badge/MOOC-UIN%20Sunan%20Kalijaga-blue?style=for-the-badge&logo=googleclassroom&logoColor=white" alt="MOOC UIN Sunan Kalijaga" />
+</a>
+
+**[Akses Modul Pembelajaran Pemrograman Web](https://mooc.uin-suka.ac.id/pemrograman-web/)**
+
+*Sumber materi, modul, dan aktivitas pembelajaran perkuliahan.*
+
+</div>
+
 ## 📈 GitHub Statistics
 
 <div align="center">
