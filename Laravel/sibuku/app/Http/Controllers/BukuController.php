@@ -19,4 +19,18 @@ class BukuController extends Controller
         Buku::create($request->validated());
         return redirect()->route('buku.index')->with('success', 'Buku berhasil ditambahkan.');
     }
+    public function edit(Buku $buku)
+    {
+        return view('buku.edit', compact('buku'));
+    }
+    public function update(SimpanBukuRequest $request, Buku $buku)
+    {
+        $buku->update($request->validated());
+        return redirect()->route('buku.index')->with('success', 'Buku berhasil diperbarui.');
+    }
+    public function destroy(Buku $buku)
+    {
+        $buku->delete();
+        return redirect()->route('buku.index')->with('success', 'Buku berhasil dihapus.');
+    }
 }
