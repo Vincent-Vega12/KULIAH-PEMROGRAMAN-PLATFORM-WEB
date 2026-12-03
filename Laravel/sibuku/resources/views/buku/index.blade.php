@@ -1,23 +1,93 @@
 @extends('layouts.app')
 @section('title', 'Data Buku')
 @section('content')
-<section class="card"><h2>Data Buku dari MySQL</h2>
-<table><thead><tr><th>Kode</th><th>Judul</th><th>Penulis</th><th>Kategori</th><th>Tahun</th><th>Stok</th><th>Aksi</th></tr></thead><tbody>
-@forelse ($buku as $item)
-<tr><td>{{ $item->kode }}</td><td>{{ $item->judul }}</td><td>{{ $item->penulis }}</td><td>{{ $item->kategori }}</td><td>{{ $item->tahun }}</td><td>{{ $item->stok }}</td>
-<td><a href="{{ route('buku.edit', $item) }}">Edit</a>
-<form class="inline" method="POST" action="{{ route('buku.destroy', $item) }}" onsubmit="return confirm('Hapus buku ini?')">
-@csrf
-@method('DELETE')
-<button type="submit">Hapus</button>
-</form></td></tr>
-@empty
-<tr><td colspan="7">Belum ada buku.</td></tr>
-@endforelse
-</tbody></table>
-<nav class="pagination">
-@if ($buku->previousPageUrl())<a href="{{ $buku->previousPageUrl() }}">Sebelumnya</a>@endif
-<span>Halaman {{ $buku->currentPage() }} dari {{ $buku->lastPage() }}</span>
-@if ($buku->nextPageUrl())<a href="{{ $buku->nextPageUrl() }}">Berikutnya</a>@endif
-</nav></section>
+<section class="card">
+    <h2>Data Buku</h2>
+    <form method="GET" action="{{ route('buku.index') }}">
+        <label for="q">Cari judul, kode, atau penulis</label>
+        <input id="q" name="q" value="{{ $q }}" maxlength="100">
+
+        <label for="kategori">Kategori</label>
+        <select id="kategori" name="kategori">
+            <option value="">Semua kategori</option>
+            @foreach (\App\Models\Buku::KATEGORI as $pilihan)
+                <option value="{{ $pilihan }}" @selected($kategori === $pilihan)>{{ $pilihan }}</option>
+            @endforeach
+        </select>
+
+        <select id="stok_habis" name="stok_habis">
+    <option value="1" @selected($stok_habis === '1')>
+        Stok Tersedia
+    </option>
+
+    <option value="0" @selected($stok_habis === '0')>
+        Stok Habis
+    </option>
+
+    <option value="" @selected(!$stok_habis)>
+        Semua Stok
+    </option>
+</select>
+
+        <button>Cari</button>
+        <a href="{{ route('buku.index') }}">Reset</a>
+    </form>
+
+    <p>{{ $buku->total() }} jenis buku ditemukan.</p>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Kode</th>
+                    <th>Judul</th>
+                    <th>Penulis</th>
+                    <th>Kategori</th>
+                    <th>Tahun</th>
+                    <th>Stok</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+            @forelse ($buku as $item)
+                <tr>
+                    <td>{{ $item->kode }}</td>
+                    <td>{{ $item->judul }}</td>
+                    <td>{{ $item->penulis }}</td>
+                    <td>{{ $item->kategori }}</td>
+                    <td>{{ $item->tahun }}</td>
+                    <td>{{ $item->stok }} @if ($item->stok === 0)(Habis)@endif</td>
+                    <td>
+                        <a href="{{ route('buku.edit', $item) }}">Edit</a>
+                        <form class="inline" method="POST" action="{{ route('buku.destroy', $item) }}"
+                              onsubmit="return confirm('Hapus buku ini?')">
+                            @csrf
+                            @method('DELETE')
+                            <button>Hapus</button>
+                        </form>
+                    </td>
+                </tr>
+            @empty
+                <tr>
+                    <td colspan="7">Belum ada buku atau tidak ada hasil pencarian.</td>
+                </tr>
+            @endforelse
+            </tbody>
+        </table>
+    </div>
+
+    <nav class="pagination" aria-label="Halaman hasil">
+        @if ($buku->previousPageUrl())
+            <a href="{{ $buku->previousPageUrl() }}">Sebelumnya</a>
+        @endif
+        <span>Halaman {{ $buku->currentPage() }} dari {{ $buku->lastPage() }}</span>
+        @if ($buku->nextPageUrl())
+            <a href="{{ $buku->nextPageUrl() }}">Berikutnya</a>
+        @endif
+    </nav>
+</section>
+
+<label for="stok_habis">Filter Stok</label>
+
+
 @endsection
