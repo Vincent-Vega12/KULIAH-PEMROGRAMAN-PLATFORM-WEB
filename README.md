@@ -4,7 +4,7 @@
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F2027,50:203A43,100:2C5364&height=200&section=header&text=Web%20Development&fontSize=42&fontColor=ffffff&fontAlignY=38&desc=Semester%205%20%7C%20Informatika&descAlignY=60&animation=fadeIn" width="100%" />
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=19&pause=1000&color=36BCF7&center=true&vCenter=true&width=600&lines=Welcome+to+My+Learning+Repository!;Learning+Web+Development;HTML+%7C+CSS+%7C+JavaScript+%7C+PHP;Building+Projects+with+Laravel" alt="Typing SVG" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=19&pause=1000&color=36BCF7&center=true&vCenter=true&width=600&lines=Welcome+to+My+Learning+Repository!;Learning+Web+Development;HTML+%7C+CSS+%7C+JavaScript+%7C+PHP;Building+Projects+with+Laravel;Building+REST+API+with+Laravel" alt="Typing SVG" />
 
 </div>
 
@@ -29,9 +29,33 @@ Di sini terdapat berbagai materi, latihan, tugas praktikum, serta proyek yang di
 | 03 | ⚡ JavaScript | Logika dan interaktivitas web |
 | 04 | 🐘 PHP | Pemrograman sisi server |
 | 05 | 🧩 PHP OOP | Object-Oriented Programming |
-| 06 | 🚀 Laravel | Pengembangan aplikasi menggunakan framework Laravel |
+| 06 | 🚀 Laravel & REST API | Pengembangan aplikasi web dan REST API menggunakan framework Laravel |
 
 </div>
+
+## 🚀 Laravel & REST API: SiBuku
+
+**SiBuku** adalah aplikasi katalog buku berbasis Laravel 12 dan MySQL. Antarmuka web dan REST API memakai basis data yang sama.
+
+**Fitur REST API:**
+
+- CRUD data buku dengan validasi
+- Respons JSON melalui API Resource
+- Pencarian, filter kategori, dan pagination
+- Autentikasi token dengan Laravel Sanctum
+- Hak akses baca (`buku:read`) dan tulis (`buku:write`)
+- Pembatasan 60 request per menit
+
+| Method | Endpoint | Fungsi |
+|---|---|---|
+| `GET` | `/api/v1/buku` | Daftar, pencarian, dan filter buku |
+| `GET` | `/api/v1/buku/{buku}` | Detail buku |
+| `POST` | `/api/v1/buku` | Tambah buku |
+| `PUT` / `PATCH` | `/api/v1/buku/{buku}` | Ubah buku |
+| `DELETE` | `/api/v1/buku/{buku}` | Hapus buku |
+| `DELETE` | `/api/v1/token` | Cabut token yang sedang dipakai |
+
+Semua endpoint memerlukan header `Authorization: Bearer <token>`.
 
 ## 🛠️ Technologies & Tools
 
@@ -52,7 +76,7 @@ BISMILLAH KULIAH WEB/
 ├── 4. PHP/
 ├── 5. PHP OOP/
 │
-└── Laravel/
+└── 6. Laravel & API/
     └── sibuku/
 ```
 
@@ -64,6 +88,7 @@ BISMILLAH KULIAH WEB/
 - Mengolah data menggunakan PHP dan MySQL.
 - Memahami konsep OOP dalam pemrograman PHP.
 - Membangun aplikasi web menggunakan Laravel.
+- Merancang dan mengamankan REST API menggunakan Laravel Sanctum.
 - Mengembangkan kemampuan problem solving melalui praktik langsung.
 
 ## 🎓 Learning Resources
