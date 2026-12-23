@@ -15,20 +15,6 @@
             @endforeach
         </select>
 
-        <select id="stok_habis" name="stok_habis">
-    <option value="1" @selected($stok_habis === '1')>
-        Stok Tersedia
-    </option>
-
-    <option value="0" @selected($stok_habis === '0')>
-        Stok Habis
-    </option>
-
-    <option value="" @selected(!$stok_habis)>
-        Semua Stok
-    </option>
-</select>
-
         <button>Cari</button>
         <a href="{{ route('buku.index') }}">Reset</a>
     </form>
@@ -86,8 +72,4 @@
         @endif
     </nav>
 </section>
-
-<label for="stok_habis">Filter Stok</label>
-
-
 @endsection
